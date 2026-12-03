@@ -2,30 +2,35 @@
  *
  * Domoticz Palettes — https://github.com/Potatof/domoticz-palettes — MIT License, (c) 2026 Potatof
  *
- * EN: colour palettes for the Domoticz web UI and its charts (Highcharts), chosen per device. A « Palette » entry
- *     is added to the navigation bar; the choice is kept in the browser (localStorage « dzPalette », « dzArrondi »):
- *     nothing is written to Domoticz. A slider multiplies every corner radius by 0 (square) to 3.
- *     Install: append this block to www/styles/<theme>/custom.js (install.sh does it). Languages: en fr de it es nl
- *     pt pl uk (Domoticz UI language, English otherwise).
- * FR : palettes de couleurs pour l'interface web de Domoticz et ses courbes, choisies par appareil (entrée
- *     « Palette » de la barre de navigation), gardées dans le navigateur ; curseur d'arrondi des coins de ×0 à ×3.
+ * Colour palettes for the Domoticz web UI and its charts (Highcharts), chosen per device. A « Palette » entry is
+ * added to the navigation bar; the choice is kept in the browser (localStorage « dzPalette », « dzArrondi »):
+ * nothing is written to Domoticz. A slider multiplies every corner radius by 0 (square) to 3.
+ * Install: append this block to www/styles/<theme>/custom.js (install.sh does it). Languages: en fr de it es nl
+ * pt pl uk (Domoticz UI language, English otherwise).
  *
- * Interface : les variables CSS --dz-* de Domoticz sont calculées depuis les 15 couleurs de la palette, plus
- * quelques règles pour les couleurs que Domoticz écrit en dur. Courbes : chaque couleur des séries est remplacée
- * par la couleur de même teinte de la palette (transparence gardée) ; cartes de chaleur non touchées.
- * Arrondi : les border-radius des feuilles de Domoticz sont relus au chargement et redonnés multipliés.
- * Repères de début et de fin : ne pas les modifier (install.sh s'en sert pour remplacer le bloc).
+ * UI: the Domoticz CSS variables --dz-* are computed from the palette's 15 colours, plus a few rules for colours
+ * that Domoticz hard-codes. Charts: each series colour is replaced by the palette colour of the same hue
+ * (transparency kept); heatmaps are left untouched.
+ * Rounding: the border-radius declarations of the Domoticz style sheets are read at load time and restated,
+ * multiplied by the chosen factor.
+ * Start and end markers (first and last lines, French words included): do not change them, install.sh and existing
+ * installations use them to find and replace this block.
+ *
+ * Provided "as is", without warranty of any kind; install and use at your own risk (see README and LICENSE).
  */
 (function (racine) {
 	'use strict';
 	var CLE = 'dzPalette';
 
-	/* Couleurs de chaque palette :
-	 *   bg fond, bg2 fond secondaire (barre de navigation, fenêtres), surface (widgets), border bordure,
-	 *   fg texte, muted texte atténué, accent, puis les teintes red orange yellow green cyan blue purple magenta.
-	 * « complété » : teinte absente de la palette d'origine, choisie dans son esprit. */
+	/* Colours of each palette:
+	 *   bg background, bg2 secondary background (navigation bar, dialogs), surface (widgets), border,
+	 *   fg text, muted dimmed text, accent, then the hues red orange yellow green cyan blue purple magenta.
+	 * Field names are French: nom = name, famille = family (sombres = dark editors, clairs = light editors,
+	 * apps = applications, lisibilite = high readability), sombre = dark palette, suffixe / cle = translated parts
+	 * of the name.
+	 * « completed »: hue missing from the original palette, chosen in the same spirit. */
 	var PALETTES = [
-		// ── Éditeurs sombres ──
+		// ── Dark editors ──
 		{ id: 'dracula', nom: 'Dracula', famille: 'sombres', sombre: true,
 		  source: 'draculatheme.com/spec',
 		  c: { bg: '#282a36', bg2: '#21222c', surface: '#343746', border: '#44475a', fg: '#f8f8f2', muted: '#a0a8cd',
@@ -62,7 +67,7 @@
 		       accent: '#cba6f7', red: '#f38ba8', orange: '#fab387', yellow: '#f9e2af', green: '#a6e3a1',
 		       cyan: '#89dceb', blue: '#89b4fa', purple: '#cba6f7', magenta: '#f5c2e7' } },
 		{ id: 'vscode-dark', nom: 'VS Code Dark+', famille: 'sombres', sombre: true,
-		  source: 'github.com/microsoft/vscode, themes dark_plus + couleurs charts.*',
+		  source: 'github.com/microsoft/vscode, themes dark_plus + charts.* colours',
 		  c: { bg: '#1e1e1e', bg2: '#181818', surface: '#252526', border: '#3c3c3c', fg: '#d4d4d4', muted: '#9d9d9d',
 		       accent: '#007acc', red: '#f14c4c', orange: '#d18616', yellow: '#cca700', green: '#89d185',
 		       cyan: '#4ec9b0', blue: '#3794ff', purple: '#b180d7', magenta: '#c586c0' } },
@@ -72,18 +77,18 @@
 		       accent: '#268bd2', red: '#dc322f', orange: '#cb4b16', yellow: '#b58900', green: '#859900',
 		       cyan: '#2aa198', blue: '#268bd2', purple: '#6c71c4', magenta: '#d33682' } },
 		{ id: 'npp-obsidian', nom: 'Notepad++ Obsidian', famille: 'sombres', sombre: true,
-		  source: 'Notepad++, themes/Obsidian.xml (rouge et cyan complétés)',
+		  source: 'Notepad++, themes/Obsidian.xml (red and cyan completed)',
 		  c: { bg: '#293134', bg2: '#22282a', surface: '#2f393c', border: '#3f4b4e', fg: '#e0e2e4', muted: '#a0a9ad',
 		       accent: '#678cb1', red: '#e3564b', orange: '#ec7600', yellow: '#ffcd22', green: '#93c763',
 		       cyan: '#8cbbad', blue: '#678cb1', purple: '#a082bd', magenta: '#d39745' } },
-		// ── Éditeurs clairs ──
+		// ── Light editors ──
 		{ id: 'solarized-light', nom: 'Solarized Light', famille: 'clairs', sombre: false,
-		  source: 'ethanschoonover.com/solarized (fond secondaire éclairci entre base3 et base2 pour la lisibilité)',
+		  source: 'ethanschoonover.com/solarized (secondary background lightened between base3 and base2 for readability)',
 		  c: { bg: '#fdf6e3', bg2: '#f4eedb', surface: '#fffbef', border: '#d6cfb9', fg: '#586e75', muted: '#657b83',
 		       accent: '#268bd2', red: '#dc322f', orange: '#cb4b16', yellow: '#b58900', green: '#859900',
 		       cyan: '#2aa198', blue: '#268bd2', purple: '#6c71c4', magenta: '#d33682' } },
 		{ id: 'vscode-light', nom: 'VS Code Light+', famille: 'clairs', sombre: false,
-		  source: 'github.com/microsoft/vscode, themes light_plus + couleurs charts.*',
+		  source: 'github.com/microsoft/vscode, themes light_plus + charts.* colours',
 		  c: { bg: '#ffffff', bg2: '#f3f3f3', surface: '#f8f8f8', border: '#e5e5e5', fg: '#1f1f1f', muted: '#616161',
 		       accent: '#007acc', red: '#e51400', orange: '#d18616', yellow: '#bf8803', green: '#388a34',
 		       cyan: '#0598bc', blue: '#1a85ff', purple: '#652d90', magenta: '#bc05bc' } },
@@ -103,23 +108,23 @@
 		       accent: '#076678', red: '#9d0006', orange: '#af3a03', yellow: '#b57614', green: '#79740e',
 		       cyan: '#427b58', blue: '#076678', purple: '#8f3f71', magenta: '#8f3f71' } },
 		{ id: 'npp-default', nom: 'Notepad++', suffixe: 'defaut', famille: 'clairs', sombre: false,
-		  source: 'Notepad++, stylers.model.xml (jaune et cyan complétés)',
+		  source: 'Notepad++, stylers.model.xml (yellow and cyan completed)',
 		  c: { bg: '#ffffff', bg2: '#e4e4e4', surface: '#f8f8ff', border: '#c0c0c0', fg: '#000000', muted: '#555555',
 		       accent: '#0000ff', red: '#ff0000', orange: '#ff8000', yellow: '#808000', green: '#008000',
 		       cyan: '#008080', blue: '#0000ff', purple: '#8000ff', magenta: '#800080' } },
 		// ── Applications ──
 		{ id: 'windows11', nom: 'Windows 11', suffixe: 'sombre', famille: 'apps', sombre: true,
-		  source: 'Fluent 2 (learn.microsoft.com, couleurs de Windows)',
+		  source: 'Fluent 2 (learn.microsoft.com, Windows colours)',
 		  c: { bg: '#202020', bg2: '#1c1c1c', surface: '#2d2d2d', border: '#3d3d3d', fg: '#ffffff', muted: '#c5c5c5',
 		       accent: '#60cdff', red: '#ff99a4', orange: '#f7630c', yellow: '#fce100', green: '#6ccb5f',
 		       cyan: '#00b7c3', blue: '#4cc2ff', purple: '#8764b8', magenta: '#e3008c' } },
 		{ id: 'macos', nom: 'macOS', suffixe: 'sombre', famille: 'apps', sombre: true,
-		  source: 'developer.apple.com, Human Interface Guidelines, couleurs système (sombre)',
+		  source: 'developer.apple.com, Human Interface Guidelines, system colours (dark)',
 		  c: { bg: '#1e1e1e', bg2: '#2a2a2a', surface: '#323232', border: '#464646', fg: '#dfdfdf', muted: '#989898',
 		       accent: '#0a84ff', red: '#ff453a', orange: '#ff9f0a', yellow: '#ffd60a', green: '#30d158',
 		       cyan: '#64d2ff', blue: '#0a84ff', purple: '#bf5af2', magenta: '#ff375f' } },
 		{ id: 'material-you', nom: 'Material You (Android)', famille: 'apps', sombre: false,
-		  source: 'm3.material.io (palette de base) + couleurs Material 700',
+		  source: 'm3.material.io (baseline palette) + Material 700 colours',
 		  c: { bg: '#fef7ff', bg2: '#f3edf7', surface: '#ffffff', border: '#cac4d0', fg: '#1d1b20', muted: '#49454f',
 		       accent: '#6750a4', red: '#b3261e', orange: '#f57c00', yellow: '#f9a825', green: '#388e3c',
 		       cyan: '#0097a7', blue: '#1976d2', purple: '#6750a4', magenta: '#c2185b' } },
@@ -129,30 +134,30 @@
 		       accent: '#2f81f7', red: '#f85149', orange: '#db6d28', yellow: '#d29922', green: '#3fb950',
 		       cyan: '#39c5cf', blue: '#58a6ff', purple: '#a371f7', magenta: '#db61a2' } },
 		{ id: 'spotify', nom: 'Spotify', famille: 'apps', sombre: true,
-		  source: 'Spotify (vert de marque, gris de l\'application ; autres teintes complétées)',
+		  source: 'Spotify (brand green, app greys; other hues completed)',
 		  c: { bg: '#121212', bg2: '#000000', surface: '#181818', border: '#2a2a2a', fg: '#ffffff', muted: '#b3b3b3',
 		       accent: '#1ed760', red: '#f3727f', orange: '#ffa42b', yellow: '#f59b23', green: '#1ed760',
 		       cyan: '#4cb3d4', blue: '#509bf5', purple: '#b49bc8', magenta: '#e91e63' } },
 		{ id: 'discord', nom: 'Discord', famille: 'apps', sombre: true,
-		  source: 'discord.com/branding + couleurs de l\'application (orange et cyan complétés)',
+		  source: 'discord.com/branding + app colours (orange and cyan completed)',
 		  c: { bg: '#313338', bg2: '#1e1f22', surface: '#2b2d31', border: '#3f4147', fg: '#dbdee1', muted: '#949ba4',
 		       accent: '#5865f2', red: '#f23f43', orange: '#f0b232', yellow: '#fee75c', green: '#23a55a',
 		       cyan: '#00a8fc', blue: '#5865f2', purple: '#9b84ee', magenta: '#eb459e' } },
-		// ── Haute lisibilité ──
+		// ── High readability ──
 		{ id: 'contraste', nom: '', cle: 'contraste', famille: 'lisibilite', sombre: true,
-		  source: 'Windows, contraste élevé « noir » (texte blanc, liens jaunes, sélection cyan)',
+		  source: 'Windows « High contrast black » (white text, yellow links, cyan selection)',
 		  c: { bg: '#000000', bg2: '#000000', surface: '#0a0a0a', border: '#ffffff', fg: '#ffffff', muted: '#e0e0e0',
 		       accent: '#ffff00', red: '#ff5c5c', orange: '#ffa500', yellow: '#ffff00', green: '#3ff23f',
 		       cyan: '#1aebff', blue: '#7fb2ff', purple: '#d68cff', magenta: '#ff66ff' } },
 		{ id: 'okabe-ito', nom: 'Okabe-Ito', suffixe: 'daltonisme', famille: 'lisibilite', sombre: true,
-		  source: 'Okabe & Ito, « Color Universal Design » (2008) : 8 couleurs distinguables par tous',
+		  source: 'Okabe & Ito, « Color Universal Design » (2008): 8 colours distinguishable by everyone',
 		  c: { bg: '#1b1b1b', bg2: '#111111', surface: '#262626', border: '#3a3a3a', fg: '#f2f2f2', muted: '#bdbdbd',
 		       accent: '#56b4e9', red: '#d55e00', orange: '#e69f00', yellow: '#f0e442', green: '#009e73',
 		       cyan: '#56b4e9', blue: '#0072b2', purple: '#cc79a7', magenta: '#cc79a7' } }
 	];
 
-	// ───────────────────────── Langues ─────────────────────────
-	// Langue de l'interface de Domoticz (Paramètres), sinon celle du navigateur, sinon anglais. Flamand = nl.
+	// ───────────────────────── Languages ─────────────────────────
+	// Domoticz UI language (Settings), else the browser's, else English. Flemish = nl. Keys are French words.
 	var TEXTES = {
 		en: { bouton: 'Palette', titre: 'Colour palette (this device)', origine: 'Domoticz original',
 			sombres: 'Dark editors', clairs: 'Light editors', apps: 'Applications', lisibilite: 'High readability',
@@ -203,7 +208,7 @@
 	function langue() {
 		var l = '';
 		try { l = (racine.jQuery && racine.jQuery.i18n && racine.jQuery.i18n.lng && racine.jQuery.i18n.lng()) || ''; }
-		catch (e) { /* i18n pas encore prêt */ }
+		catch (e) { /* i18n not ready yet */ }
 		if (!l && typeof navigator !== 'undefined') { l = navigator.language || ''; }
 		l = String(l).toLowerCase().slice(0, 2);
 		return TEXTES[l] ? l : 'en';
@@ -214,8 +219,8 @@
 		return p.suffixe ? n + ' (' + t(p.suffixe, l) + ')' : n;
 	}
 
-	// ───────────────────────── Couleurs ─────────────────────────
-	var NOMMEES = {   // couleurs nommées utilisées dans les courbes de Domoticz
+	// ───────────────────────── Colours ─────────────────────────
+	var NOMMEES = {   // named colours used by Domoticz charts
 		black: '#000000', white: '#ffffff', red: '#ff0000', lime: '#00ff00', limegreen: '#32cd32', green: '#008000',
 		blue: '#0000ff', yellow: '#ffff00', orange: '#ffa500', darkorange: '#ff8c00', gold: '#ffd700',
 		cyan: '#00ffff', aqua: '#00ffff', magenta: '#ff00ff', fuchsia: '#ff00ff', purple: '#800080', violet: '#ee82ee',
@@ -228,7 +233,7 @@
 		orchid: '#da70d6', plum: '#dda0dd', turquoise: '#40e0d0', salmon: '#fa8072', chocolate: '#d2691e'
 	};
 
-	function lit(c) {      // texte CSS → {r, g, b, a} ou null (dégradés, « none », variables… : non traités)
+	function lit(c) {      // CSS text → {r, g, b, a} or null (gradients, « none », variables…: not handled)
 		if (typeof c !== 'string') { return null; }
 		var s = c.trim().toLowerCase(), m;
 		if (NOMMEES[s]) { s = NOMMEES[s]; }
@@ -276,7 +281,7 @@
 		c = typeof c === 'string' ? lit(c) : c;
 		return a >= 1 ? hex(c) : 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + (+a.toFixed(3)) + ')';
 	}
-	function mel(a, b, t) {      // mélange de deux couleurs : t = part de b
+	function mel(a, b, t) {      // mix of two colours: t = share of b
 		a = lit(a); b = lit(b);
 		return hex({ r: a.r + (b.r - a.r) * t, g: a.g + (b.g - a.g) * t, b: a.b + (b.b - a.b) * t });
 	}
@@ -288,20 +293,20 @@
 		});
 		return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
 	}
-	function contraste(a, b) {   // rapport de contraste WCAG (1 à 21)
+	function contraste(a, b) {   // WCAG contrast ratio (1 to 21)
 		var la = luminance(a), lb = luminance(b);
 		return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 	}
-	function lisibleSur(fond, p) {   // texte le plus lisible sur un fond : fg / bg de la palette, blanc ou noir
+	function lisibleSur(fond, p) {   // most readable text on a background: palette fg / bg, white or black
 		var choix = [p.c.fg, p.c.bg, '#ffffff', '#000000'], meilleur = choix[0];
 		choix.forEach(function (x) { if (contraste(x, fond) > contraste(meilleur, fond) + 0.5) { meilleur = x; } });
 		return meilleur;
 	}
 
-	// Teinte d'une couleur de Domoticz → nom de la teinte dans la palette
+	// Hue of a Domoticz colour → name of the hue in the palette
 	function teinte(c, p) {
 		var t = versHsl(c);
-		if (t.s < 0.18 || t.l > 0.93 || t.l < 0.07) {          // gris, blanc, noir
+		if (t.s < 0.18 || t.l > 0.93 || t.l < 0.07) {          // grey, white, black
 			if (p.sombre) { return t.l > 0.6 ? 'fg' : 'muted'; }
 			return t.l < 0.35 ? 'fg' : 'muted';
 		}
@@ -315,14 +320,14 @@
 		if (h < 290) { return 'purple'; }
 		return 'magenta';
 	}
-	function recolore(texte, p) {     // une couleur CSS → la couleur équivalente de la palette (même transparence)
+	function recolore(texte, p) {     // a CSS colour → the matching palette colour (same transparency)
 		var c = lit(texte);
 		if (!c) { return texte; }
 		return rgba(p.c[teinte(c, p)], c.a);
 	}
 	var CLES_COULEUR = { color: 1, fillColor: 1, lineColor: 1, negativeColor: 1, negativeFillColor: 1, borderColor: 1,
 		upColor: 1, minColor: 1, maxColor: 1 };
-	function recoloreOptions(o, p, profondeur) {   // parcourt les options d'une série (zones, marqueurs, dégradés, points)
+	function recoloreOptions(o, p, profondeur) {   // walks a series' options (zones, markers, gradients, points)
 		if (!o || typeof o !== 'object' || profondeur > 6) { return o; }
 		if (Array.isArray(o)) {
 			for (var i = 0; i < o.length; i++) {
@@ -334,7 +339,7 @@
 			var v = o[k];
 			if (CLES_COULEUR[k]) {
 				if (typeof v === 'string') { o[k] = recolore(v, p); }
-				else if (v && v.stops) {          // dégradé { linearGradient, stops: [[0, couleur], …] }
+				else if (v && v.stops) {          // gradient { linearGradient, stops: [[0, colour], …] }
 					v.stops = v.stops.map(function (s) { return [s[0], recolore(s[1], p)]; });
 				}
 			} else if (k === 'zones' || k === 'marker' || k === 'states' || k === 'hover' || k === 'data' ||
@@ -345,7 +350,7 @@
 		return o;
 	}
 
-	// ───────────────────────── Variables de l'interface ─────────────────────────
+	// ───────────────────────── UI variables ─────────────────────────
 	function variables(p) {
 		var c = p.c, s = p.sombre;
 		var nom = mel(c.surface, c.blue, s ? 0.22 : 0.14);
@@ -385,7 +390,7 @@
 	function feuille(p) {
 		var v = variables(p), c = p.c;
 		var css = ':root{' + Object.keys(v).map(function (k) { return k + ':' + v[k]; }).join(';') + '}\n';
-		// Ce que les variables ne couvrent pas
+		// What the variables do not cover
 		css += 'body{color:' + c.fg + '}\n' +
 			'.dataTables_length select,.dataTables_filter input{background-color:var(--dz-input-bg)!important;' +
 			'color:var(--dz-input-text)!important}\n' +
@@ -395,7 +400,7 @@
 			'.btn-warning{color:' + lisibleSur(c.orange, p) + '!important}' +
 			'.btn-danger{color:' + lisibleSur(c.red, p) + '!important}\n' +
 			'#palettes-ui-menu{background:' + c.bg2 + ';color:' + c.fg + ';border:1px solid ' + c.border + '}\n';
-		// Couleurs écrites en dur par Domoticz pour son fond bleu nuit (css/style.css)
+		// Colours hard-coded by Domoticz for its dark blue background (css/style.css)
 		var a = function (x) { return rgba(c.accent, x); }, actif = lisibleSur(mel(c.bg2, c.accent, 0.45), p);
 		css += '.navbar.navbar-inverse,.navbar-inverse .navbar-inner{background:var(--dz-nav-bg);' +
 				'border-bottom:1px solid ' + c.border + ';box-shadow:0 2px 12px ' + rgba('#000000', p.sombre ? 0.4 : 0.12) + '}\n' +
@@ -424,12 +429,12 @@
 		return css;
 	}
 
-	// ───────────────────────── Courbes (Highcharts) ─────────────────────────
+	// ───────────────────────── Charts (Highcharts) ─────────────────────────
 	function optionsHighcharts(p) {
 		var c = p.c, texte = { color: c.fg }, grille = rgba(c.fg, 0.1);
 		return {
 			colors: [c.blue, c.orange, c.green, c.red, c.purple, c.yellow, c.cyan, c.magenta],
-			// fond plein : il doit suivre l'arrondi du cadre (8 px chez Domoticz), sinon ses coins carrés dépassent
+			// solid background: it must follow the frame's rounding (8 px in Domoticz), or its square corners stick out
 			chart: { backgroundColor: c.surface, plotBorderColor: c.border,
 				borderRadius: Math.round(8 * facteurArrondi() * 100) / 100 },
 			title: { style: texte }, subtitle: { style: { color: c.muted } },
@@ -459,27 +464,27 @@
 			if (options && !estCarte(this.chart, options)) { recoloreOptions(options, p, 0); }
 			return suite.apply(this, Array.prototype.slice.call(arguments, 1));
 		});
-		H.wrap(H.Chart.prototype, 'init', function (suite, options) {   // fond imposé par une courbe
+		H.wrap(H.Chart.prototype, 'init', function (suite, options) {   // background forced by a chart
 			var args = Array.prototype.slice.call(arguments, 1);
 			if (options && options.chart && options.chart.backgroundColor) { options.chart.backgroundColor = p.c.surface; }
 			return suite.apply(this, args);
 		});
 	}
 
-	// ───────────────────────── Arrondi des coins ─────────────────────────
+	// ───────────────────────── Corner rounding ─────────────────────────
 	var CLE_ARRONDI = 'dzArrondi';
-	// Une valeur de border-radius (« 4px », « 0 4px 4px 0 », « 6px / 3px », « .3125em ») × f, ou null si elle doit
-	// rester telle quelle : cercles (%), pastilles (≥ 50 px, ≥ 3 em), var(), calc(), mots-clés.
+	// A border-radius value (« 4px », « 0 4px 4px 0 », « 6px / 3px », « .3125em ») × f, or null if it must stay
+	// unchanged: circles (%), pills (≥ 50 px, ≥ 3 em), var(), calc(), keywords.
 	function echelleRayon(valeur, f) {
 		var v = String(valeur).trim();
-		if (!v || /[%(]/.test(v)) { return null; }       // %, var(), calc()… ; les mots-clés échouent plus bas
+		if (!v || /[%(]/.test(v)) { return null; }       // %, var(), calc()…; keywords fail further down
 		var morceaux = v.split(/(\s+|\/)/), grand = false, ok = true;
 		var res = morceaux.map(function (m) {
 			if (/^(\s+|\/)$/.test(m) || m === '') { return m; }
 			var x = /^(-?\d*\.?\d+)(px|em|rem)?$/.exec(m);
 			if (!x) { ok = false; return m; }
 			var n = parseFloat(x[1]), u = x[2] || 'px';
-			if (n < 0) { return '0'; }                                   // rayons négatifs (invalides) : 0
+			if (n < 0) { return '0'; }                                   // negative (invalid) radii: 0
 			if ((u === 'px' && n >= 50) || (u !== 'px' && n >= 3)) { grand = true; }
 			return n === 0 ? '0' : (Math.round(n * f * 100) / 100) + u;
 		}).join('');
@@ -487,11 +492,11 @@
 	}
 	function facteurArrondi() {
 		var f = NaN;
-		try { f = parseFloat(racine.localStorage.getItem(CLE_ARRONDI)); } catch (e) { /* rien */ }
+		try { f = parseFloat(racine.localStorage.getItem(CLE_ARRONDI)); } catch (e) { /* nothing */ }
 		return isFinite(f) && f >= 0 && f <= 3 ? f : 1;
 	}
 	var reglesArrondi = null;
-	function collecteArrondis() {     // toutes les déclarations *radius des feuilles de Domoticz (même origine)
+	function collecteArrondis() {     // every *radius declaration of the Domoticz style sheets (same origin)
 		var out = [];
 		function parcourt(regles, enveloppe) {
 			for (var i = 0; i < regles.length; i++) {
@@ -504,12 +509,12 @@
 							decl.push([nom, rg.style.getPropertyValue(nom), rg.style.getPropertyPriority(nom)]);
 						}
 					}
-					// variables (--dz-widget-border-radius…) : le navigateur ne les énumère pas toujours
+					// variables (--dz-widget-border-radius…): browsers do not always enumerate them
 					var re = /(--[\w-]*radius)\s*:\s*([^;!]+)(!\s*important)?/g, m;
 					while ((m = re.exec(rg.style.cssText))) { decl.push([m[1], m[2], m[3] ? 'important' : '']); }
 					if (decl.length) { out.push({ sel: rg.selectorText, env: enveloppe, decl: decl }); }
 				} else if (rg.styleSheet && rg.href !== undefined) {               // @import (variables.css)
-					try { parcourt(rg.styleSheet.cssRules, enveloppe); } catch (e) { /* autre origine */ }
+					try { parcourt(rg.styleSheet.cssRules, enveloppe); } catch (e) { /* other origin */ }
 				} else if (rg.cssRules && rg.conditionText !== undefined) {       // @media, @supports
 					parcourt(rg.cssRules, (enveloppe || []).concat(
 						[(rg.media ? '@media ' : '@supports ') + rg.conditionText]));
@@ -519,7 +524,7 @@
 		Array.prototype.forEach.call(document.styleSheets, function (f) {
 			var n = f.ownerNode;
 			if (n && (n.id === 'palettes-ui' || n.id === 'palettes-arrondi')) { return; }
-			try { parcourt(f.cssRules, null); } catch (e) { /* feuille d'une autre origine : illisible */ }
+			try { parcourt(f.cssRules, null); } catch (e) { /* style sheet from another origin: unreadable */ }
 		});
 		return out;
 	}
@@ -544,10 +549,10 @@
 		if (!st) { st = document.createElement('style'); st.id = 'palettes-arrondi'; }
 		if (!reglesArrondi || relire) { reglesArrondi = collecteArrondis(); }
 		st.textContent = f === 1 ? '' : feuilleArrondi(reglesArrondi, f);
-		document.head.appendChild(st);                // toujours en dernier, après les feuilles de Domoticz
+		document.head.appendChild(st);                // always last, after the Domoticz style sheets
 	}
 
-	// ───────────────────────── Choix et sélecteur ─────────────────────────
+	// ───────────────────────── Choice and selector ─────────────────────────
 	function cherche(id) {
 		for (var i = 0; i < PALETTES.length; i++) { if (PALETTES[i].id === id) { return PALETTES[i]; } }
 		return null;
@@ -558,8 +563,8 @@
 	function choisit(id) {
 		try {
 			if (id) { racine.localStorage.setItem(CLE, id); } else { racine.localStorage.removeItem(CLE); }
-		} catch (e) { /* navigateur sans stockage : rien */ }
-		racine.location.reload();   // courbes et options Highcharts repartent de zéro
+		} catch (e) { /* browser without storage: nothing */ }
+		racine.location.reload();   // charts and Highcharts options start from scratch
 	}
 	function pastilles(p) {
 		return ['bg', 'surface', 'accent', 'red', 'yellow', 'green', 'blue'].map(function (k) {
@@ -611,10 +616,10 @@
 				try {
 					if (f === 1) { racine.localStorage.removeItem(CLE_ARRONDI); }
 					else { racine.localStorage.setItem(CLE_ARRONDI, String(f)); }
-				} catch (e) { /* rien */ }
+				} catch (e) { /* nothing */ }
 			}
 		}
-		curseur.addEventListener('input', function () { regle(parseFloat(curseur.value), false); });   // aperçu
+		curseur.addEventListener('input', function () { regle(parseFloat(curseur.value), false); });   // preview
 		curseur.addEventListener('change', function () { regle(parseFloat(curseur.value), true); });
 		valeur.addEventListener('dblclick', function () { curseur.value = 1; regle(1, true); });
 		div.addEventListener('click', function (e) {
@@ -637,7 +642,7 @@
 		li.innerHTML = '<a class="lcursor"><i class="fa-solid fa-palette dz-nav-glyph" style="display:inline-block">' +
 			'</i> <span class="hidden-phone hidden-tablet"></span></a>';
 		var essais = 0;
-		(function libelle() {     // la langue de Domoticz arrive avec sa configuration, après ce bloc
+		(function libelle() {     // the Domoticz language arrives with its configuration, after this block
 			var l = langue();
 			li.firstChild.title = t('titre', l);
 			li.querySelector('span').textContent = t('bouton', l);
@@ -658,12 +663,12 @@
 		barre.appendChild(li);
 	}
 
-	// ───────────────────────── Démarrage ─────────────────────────
+	// ───────────────────────── Start ─────────────────────────
 	var api = { PALETTES: PALETTES, lit: lit, hex: hex, teinte: teinte, recolore: recolore,
 		recoloreOptions: recoloreOptions, variables: variables, feuille: feuille, contraste: contraste,
 		lisibleSur: lisibleSur, cherche: cherche, echelleRayon: echelleRayon, TEXTES: TEXTES, nomPalette: nomPalette };
 	racine.dzPalettesUI = api;
-	if (typeof document === 'undefined') { return; }          // tests sous node
+	if (typeof document === 'undefined') { return; }          // tests under node
 
 	var actuel = choixActuel();
 	if (actuel) {
@@ -672,7 +677,7 @@
 		style.textContent = feuille(actuel);
 		(document.head || document.documentElement).appendChild(style);
 		branche(racine.Highcharts, actuel);
-		// éclair de mise à jour des widgets (jQuery UI « highlight », couleur fixe #EEFFEE) : vert de la palette
+		// widget update flash (jQuery UI « highlight », fixed colour #EEFFEE): palette green
 		var $ = racine.jQuery;
 		if ($ && $.fn && $.fn.effect) {
 			var effet = $.fn.effect, eclair = mel(actuel.c.surface, actuel.c.green, actuel.sombre ? 0.35 : 0.25);
@@ -683,12 +688,12 @@
 				return effet.apply(this, arguments);
 			};
 		}
-		// la feuille doit passer après celles de Domoticz chargées plus tard (thèmes) : on la remet à la fin
+		// the style sheet must come after the Domoticz ones loaded later (themes): move it to the end
 		document.addEventListener('DOMContentLoaded', function () { document.head.appendChild(style); });
 	}
 	var arrondi = facteurArrondi();
 	if (arrondi !== 1) {
-		// les feuilles placées avant custom.js sont déjà chargées ; on relit tout à la fin du chargement
+		// style sheets placed before custom.js are already loaded; read everything again once the page has loaded
 		document.addEventListener('DOMContentLoaded', function () { appliqueArrondi(arrondi); });
 		racine.addEventListener('load', function () { appliqueArrondi(arrondi, true); });
 	}

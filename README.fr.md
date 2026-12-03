@@ -56,6 +56,26 @@ Puis recharger la page de Domoticz avec **Ctrl+F5**. Le script ajoute le bloc à
 - **Après une mise à jour de Domoticz** : elle remet le `custom.js` d'origine ; relancer `./install.sh`.
 - **Désinstaller** : `./install.sh --remove`.
 
+## Avertissement
+
+Ce projet est fourni **« tel quel »**, sans aucune garantie, expresse ou implicite, notamment d'adéquation à un
+usage particulier. Son installation et son utilisation se font **à vos propres risques**. La responsabilité de
+l'auteur ne pourra être engagée pour aucun dommage, perte de données, dysfonctionnement ou interruption de votre
+installation Domoticz, de votre domotique ou de tout équipement connecté, direct ou indirect, résultant de son
+installation, de son utilisation ou de l'impossibilité de l'utiliser.
+
+- Il ne change que l'apparence de l'interface web, dans votre navigateur. Il n'envoie aucune commande aux appareils
+  et n'écrit rien dans la base, les réglages ou les scripts de Domoticz ; l'installeur ne modifie que
+  `www/styles/<thème>/custom.js`.
+- **Sauvegardez** votre installation (au moins `custom.js`) avant d'installer, comme pour toute modification.
+- C'est un projet indépendant, **sans lien avec** l'équipe de Domoticz ni avec les propriétaires des produits dont
+  les couleurs ont inspiré certaines palettes (Microsoft, Apple, Google, GitHub, Spotify, Discord…). Les marques
+  citées appartiennent à leurs propriétaires respectifs.
+- Domoticz évolue : une version future peut modifier son interface et casser ou altérer cet ajout. Essayé avec
+  Domoticz 2026.4 (build 18556) seulement. Assistance au mieux, par les « issues » GitHub.
+
+Voir aussi la [licence MIT](LICENSE), qui régit l'utilisation de ce logiciel (le texte anglais fait foi).
+
 ## Fonctionnement, ajout d'une palette, licence
 
 Voir le [README anglais](README.md#how-it-works). Licence [MIT](LICENSE) © 2026 Potatof.

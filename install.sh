@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# install.sh — installe (ou retire) Domoticz Palettes dans l'interface web de Domoticz.
-# Installs (or removes) Domoticz Palettes in the Domoticz web UI.
+# install.sh — installs (or removes) Domoticz Palettes in the Domoticz web UI.
 #
-# Le bloc palettes-ui.js est ajouté à la fin de www/styles/<thème>/custom.js (remplacé s'il y est déjà, repéré par
-# ses lignes de début et de fin). Aucun redémarrage : recharger la page avec Ctrl+F5.
-# The block is appended to www/styles/<theme>/custom.js (replaced if already there). No restart: reload with Ctrl+F5.
+# The palettes-ui.js block is appended to www/styles/<theme>/custom.js (replaced if already there, found by its
+# first and last lines). No restart needed: reload the Domoticz page with Ctrl+F5.
 #
-# Usage : ./install.sh [--www DOSSIER] [--theme NOM|all] [--remove]
-#   --www    dossier www de Domoticz (par défaut : le premier trouvé parmi ~/domoticz/www, /home/pi/domoticz/www,
-#            /opt/domoticz/www, /src/domoticz/www) / Domoticz www folder
-#   --theme  thème à équiper (par défaut : all = tous les thèmes de styles/) / theme to patch (default: all)
-#   --remove retire le bloc / removes the block
-# Une mise à jour de Domoticz remet custom.js d'origine : relancer ce script ensuite.
+# Usage: ./install.sh [--www FOLDER] [--theme NAME|all] [--remove]
+#   --www    Domoticz www folder (default: the first one found among ~/domoticz/www, /home/pi/domoticz/www,
+#            /opt/domoticz/www, /src/domoticz/www)
+#   --theme  theme to patch (default: all = every theme in styles/)
+#   --remove removes the block
 # A Domoticz update restores the original custom.js: run this script again afterwards.
+#
+# Provided "as is", without warranty of any kind; use at your own risk (see README and LICENSE). It only edits
+# custom.js files, but back up your Domoticz installation first if in doubt.
 set -euo pipefail
 
 ICI=$(cd "$(dirname "$0")" && pwd)
@@ -20,11 +20,11 @@ BLOC="$ICI/palettes-ui.js"
 www="" ; theme="all" ; retire=0
 while [ $# -gt 0 ]; do
     case "$1" in
-        --www) www="${2:?--www DOSSIER}"; shift 2 ;;
-        --theme) theme="${2:?--theme NOM}"; shift 2 ;;
+        --www) www="${2:?--www FOLDER}"; shift 2 ;;
+        --theme) theme="${2:?--theme NAME}"; shift 2 ;;
         --remove) retire=1; shift ;;
-        -h|--help) sed -n '2,15p' "$0"; exit 0 ;;
-        *) echo "Option inconnue / unknown option: $1" >&2; exit 2 ;;
+        -h|--help) sed -n '2,16p' "$0"; exit 0 ;;
+        *) echo "Unknown option: $1 (see --help)" >&2; exit 2 ;;
     esac
 done
 
@@ -34,11 +34,10 @@ if [ -z "$www" ]; then
     done
 fi
 [ -n "$www" ] && [ -d "$www/styles" ] || {
-    echo "Dossier www de Domoticz introuvable : --www /chemin/vers/domoticz/www" >&2
     echo "Domoticz www folder not found: use --www /path/to/domoticz/www" >&2
     exit 1
 }
-[ -s "$BLOC" ] || { echo "$BLOC introuvable / not found" >&2; exit 1; }
+[ -s "$BLOC" ] || { echo "$BLOC not found" >&2; exit 1; }
 
 debut=$(head -n 1 "$BLOC")
 fin=$(tail -n 1 "$BLOC")
@@ -52,14 +51,14 @@ fi
 
 for th in "${themes[@]}"; do
     dossier="$www/styles/$th"
-    [ -d "$dossier" ] || { echo "Thème absent / theme not found: $dossier" >&2; exit 1; }
+    [ -d "$dossier" ] || { echo "Theme not found: $dossier" >&2; exit 1; }
     cible="$dossier/custom.js"
     if [ ! -f "$cible" ]; then
         [ "$retire" = 1 ] && continue
         : > "$cible"
     fi
     tmp=$(mktemp "$cible.XXXXXX")
-    # custom.js sans l'ancien bloc ni les lignes vides de la fin
+    # custom.js without the previous block nor trailing blank lines
     if ! awk -v debut="$debut" -v fin="$fin" '
         index($0, debut) == 1 { dans = 1 }
         !dans { lignes[++n] = $0 }
@@ -70,16 +69,16 @@ for th in "${themes[@]}"; do
             for (i = 1; i <= n; i++) print lignes[i]
         }' "$cible" > "$tmp"; then
         rm -f "$tmp"
-        echo "$cible : bloc incomplet, rien modifié / incomplete block, nothing changed" >&2
+        echo "$cible: incomplete block (start marker without end marker), nothing changed" >&2
         exit 1
     fi
     [ "$retire" = 0 ] && { [ -s "$tmp" ] && echo >> "$tmp"; cat "$BLOC" >> "$tmp"; }
     if cmp -s "$tmp" "$cible"; then
-        rm -f "$tmp"; echo "$th : déjà à jour / up to date"
+        rm -f "$tmp"; echo "$th: already up to date"
     else
         chmod --reference="$cible" "$tmp" 2>/dev/null || chmod 644 "$tmp"
         mv "$tmp" "$cible"
-        [ "$retire" = 1 ] && echo "$th : retiré / removed" || echo "$th : installé / installed"
+        [ "$retire" = 1 ] && echo "$th: removed" || echo "$th: installed"
     fi
 done
-echo "Recharger la page de Domoticz avec Ctrl+F5 / reload the Domoticz page with Ctrl+F5."
+echo "Reload the Domoticz page with Ctrl+F5."

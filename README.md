@@ -37,21 +37,21 @@ are *inspired by* the colours of those products; they are not affiliated with or
 
 | | Dashboard | Chart |
 |---|---|---|
-| Domoticz original | ![](screenshots/origine-accueil.png) | ![](screenshots/origine-courbe.png) |
-| Dracula | ![](screenshots/dracula-accueil.png) | ![](screenshots/dracula-courbe.png) |
-| Nord | ![](screenshots/nord-accueil.png) | ![](screenshots/nord-courbe.png) |
-| Solarized Light | ![](screenshots/solarized-light-accueil.png) | ![](screenshots/solarized-light-courbe.png) |
-| Catppuccin Latte | ![](screenshots/catppuccin-latte-accueil.png) | ![](screenshots/catppuccin-latte-courbe.png) |
-| High contrast | ![](screenshots/contraste-accueil.png) | ![](screenshots/contraste-courbe.png) |
-| Okabe-Ito | ![](screenshots/okabe-ito-accueil.png) | ![](screenshots/okabe-ito-courbe.png) |
+| Domoticz original | ![](screenshots/original-dashboard.png) | ![](screenshots/original-chart.png) |
+| Dracula | ![](screenshots/dracula-dashboard.png) | ![](screenshots/dracula-chart.png) |
+| Nord | ![](screenshots/nord-dashboard.png) | ![](screenshots/nord-chart.png) |
+| Solarized Light | ![](screenshots/solarized-light-dashboard.png) | ![](screenshots/solarized-light-chart.png) |
+| Catppuccin Latte | ![](screenshots/catppuccin-latte-dashboard.png) | ![](screenshots/catppuccin-latte-chart.png) |
+| High contrast | ![](screenshots/contraste-dashboard.png) | ![](screenshots/contraste-chart.png) |
+| Okabe-Ito | ![](screenshots/okabe-ito-dashboard.png) | ![](screenshots/okabe-ito-chart.png) |
 
 Corner rounding ×3 (Dracula) and ×0 (Tokyo Night):
 
 | ×3 | ×0 |
 |---|---|
-| ![](screenshots/dracula-accueil-arrondi3.png) | ![](screenshots/tokyo-night-accueil-arrondi0.png) |
+| ![](screenshots/dracula-dashboard-rounding3.png) | ![](screenshots/tokyo-night-dashboard-rounding0.png) |
 
-Settings page, GitHub Light: ![](screenshots/github-light-reglages.png)
+Settings page, GitHub Light: ![](screenshots/github-light-settings.png)
 
 ## Install
 
@@ -97,15 +97,34 @@ Known limits: device icons (images) and custom pages with their own styles keep 
 
    ```
    python3 -m venv .venv && .venv/bin/pip install playwright && .venv/bin/python -m playwright install firefox
-   .venv/bin/python tests/captures.py --url http://domoticz:8080 /tmp/shots my-palette origine \
-       --pages accueil,courbe,menu --courbe <temperature sensor idx> --langue en --anonymise
+   .venv/bin/python tests/captures.py --url http://domoticz:8080 /tmp/shots my-palette original \
+       --pages dashboard,chart,menu --chart <temperature sensor idx> --language en --anonymize
    ```
-   `--anonymise` replaces device names, GPS coordinates and sunrise/sunset times (screenshots meant for sharing).
+   `--anonymize` replaces device names, GPS coordinates and sunrise/sunset times (screenshots meant for sharing:
+   check them before publishing anyway).
 
 Translations: one entry per language in `TEXTES`; the test checks that every language has every key.
 
-Code comments are in French (the author's language); this README and the UI are multilingual. Pull requests
-welcome.
+Code comments are in English; some identifiers and data keys are French words (the author's language), they are
+explained in the code. Pull requests welcome.
+
+## Disclaimer
+
+This project is provided **"as is"**, without warranty of any kind, express or implied, including but not limited to
+fitness for a particular purpose. Installing and using it is **at your own risk**. The author shall not be held
+liable for any damage, data loss, malfunction or downtime of your Domoticz installation, your home automation or
+any connected equipment, whether direct or indirect, resulting from its installation, use or inability to use it.
+
+- It only changes how the web interface looks, in your browser. It sends no command to devices and writes nothing to
+  the Domoticz database, settings or scripts; the installer only edits `www/styles/<theme>/custom.js`.
+- **Back up** your Domoticz installation (at least `custom.js`) before installing, as with any modification.
+- It is an independent project, **not affiliated with or endorsed by** the Domoticz team, nor by the owners of the
+  products whose colours inspired some palettes (Microsoft, Apple, Google, GitHub, Spotify, Discord…). All
+  trademarks belong to their respective owners.
+- Domoticz evolves: a future version may change its interface and break or alter this add-on. Tested with
+  Domoticz 2026.4 (build 18556) only. Support is best effort, through GitHub issues.
+
+See also the [MIT License](LICENSE), which governs the use of this software.
 
 ## License
 

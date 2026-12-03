@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Tests de palettes-ui.js (sans navigateur) : node tests/palettes-ui-test.js
+// Tests of palettes-ui.js (no browser needed): node tests/palettes-ui-test.js
 'use strict';
 const assert = require('assert');
 const path = require('path');
@@ -11,19 +11,19 @@ const CLES = ['bg', 'bg2', 'surface', 'border', 'fg', 'muted', 'accent',
 let erreurs = 0, n = 0;
 function cas(nom, f) {
 	n++;
-	try { f(); } catch (e) { erreurs++; console.log('ÉCHEC ' + nom + ' : ' + e.message); }
+	try { f(); } catch (e) { erreurs++; console.log('FAILED ' + nom + ': ' + e.message); }
 }
 
-cas('24 palettes, identifiants uniques', () => {
+cas('24 palettes, unique ids', () => {
 	assert.strictEqual(P.PALETTES.length, 24);
 	assert.strictEqual(new Set(P.PALETTES.map(p => p.id)).size, P.PALETTES.length);
 });
 P.PALETTES.forEach(p => {
-	cas(p.id + ' : couleurs complètes et valides', () => {
+	cas(p.id + ': complete and valid colours', () => {
 		CLES.forEach(k => assert.ok(/^#[0-9a-f]{6}$/.test(p.c[k]), k + ' = ' + p.c[k]));
 		assert.ok(P.nomPalette(p, 'en') && p.famille && p.source && typeof p.sombre === 'boolean');
 	});
-	cas(p.id + ' : texte lisible (WCAG AA ≥ 4,5) sur fond, widgets et fenêtres', () => {
+	cas(p.id + ': readable text (WCAG AA ≥ 4.5) on background, widgets and dialogs', () => {
 		[['bg', p.c.bg], ['surface', p.c.surface], ['bg2', p.c.bg2]].forEach(([nom, fond]) => {
 			const r = P.contraste(p.c.fg, fond);
 			assert.ok(r >= 4.5, 'fg/' + nom + ' = ' + r.toFixed(2));
@@ -32,38 +32,38 @@ P.PALETTES.forEach(p => {
 		assert.ok(P.contraste(v['--dz-widget-name-text'], v['--dz-widget-name-bg']) >= 4.5, 'nom de widget');
 		assert.ok(P.contraste(v['--dz-btn-primary-text'], v['--dz-btn-primary-bg']) >= 3, 'bouton principal');
 	});
-	cas(p.id + ' : texte atténué lisible (≥ 3) ', () => {
+	cas(p.id + ': readable muted text (≥ 3)', () => {
 		const r = P.contraste(p.c.muted, p.c.surface);
 		assert.ok(r >= 3, 'muted/surface = ' + r.toFixed(2));
 	});
-	cas(p.id + ' : sombre cohérent avec la luminosité du fond', () => {
+	cas(p.id + ': « sombre » (dark) matches the background lightness', () => {
 		assert.strictEqual(p.sombre, P.contraste(p.c.bg, '#000000') < P.contraste(p.c.bg, '#ffffff'));
 	});
 });
 
 const dracula = P.cherche('dracula'), solarL = P.cherche('solarized-light');
-cas('couleurs des courbes de Domoticz → même teinte', () => {
+cas('Domoticz chart colours → same hue', () => {
 	const t = c => P.teinte(P.lit(c), dracula);
-	assert.strictEqual(t('yellow'), 'yellow');                 // température
-	assert.strictEqual(t('limegreen'), 'green');               // consigne
-	assert.strictEqual(t('blue'), 'blue');                     // humidité
+	assert.strictEqual(t('yellow'), 'yellow');                 // temperature
+	assert.strictEqual(t('limegreen'), 'green');               // setpoint
+	assert.strictEqual(t('blue'), 'blue');                     // humidity
 	assert.strictEqual(t('red'), 'red');
 	assert.strictEqual(t('rgba(255,127,39,0.8)'), 'orange');
 	assert.strictEqual(t('rgba(164,75,148,1.0)'), 'magenta');
 	assert.strictEqual(t('rgba(3,190,252,1.0)'), 'blue');
 	assert.strictEqual(t('#2b908f'), 'cyan');
-	assert.strictEqual(t('#CCCCCC'), 'fg');                    // gris clair sur fond sombre → texte
+	assert.strictEqual(t('#CCCCCC'), 'fg');                    // light grey on dark background → text
 	assert.strictEqual(t('rgba(224,224,230,0.8)'), 'fg');
-	assert.strictEqual(P.teinte(P.lit('#CCCCCC'), solarL), 'muted');   // sur fond clair → atténué, pas blanc
+	assert.strictEqual(P.teinte(P.lit('#CCCCCC'), solarL), 'muted');   // on light background → muted, not white
 });
-cas('transparence gardée, formats non couleur intacts', () => {
+cas('transparency kept, non-colour values untouched', () => {
 	assert.strictEqual(P.recolore('rgba(255,127,39,0.8)', dracula), 'rgba(255,184,108,0.8)');
 	assert.strictEqual(P.recolore('yellow', dracula), '#f1fa8c');
 	assert.strictEqual(P.recolore('hsl(30,60%,50%)', dracula), '#ffb86c');
 	assert.strictEqual(P.recolore('none', dracula), 'none');
 	assert.strictEqual(P.recolore('var(--x)', dracula), 'var(--x)');
 });
-cas('options de série : zones, dégradés, marqueurs, points', () => {
+cas('series options: zones, gradients, markers, points', () => {
 	const o = { color: 'yellow', fillColor: { linearGradient: {}, stops: [[0, 'red'], [1, 'rgba(255,0,0,0.1)']] },
 		zones: [{ value: 0, color: 'blue' }], marker: { fillColor: 'limegreen' },
 		data: [[1, 2], { y: 3, color: 'red' }], name: 'yellow' };
@@ -73,16 +73,16 @@ cas('options de série : zones, dégradés, marqueurs, points', () => {
 	assert.strictEqual(o.zones[0].color, '#6272a4');
 	assert.strictEqual(o.marker.fillColor, '#50fa7b');
 	assert.strictEqual(o.data[1].color, '#ff5555');
-	assert.strictEqual(o.name, 'yellow');                      // pas une couleur : intact
+	assert.strictEqual(o.name, 'yellow');                      // not a colour: untouched
 });
-cas('feuille CSS : toutes les variables de Domoticz, sans valeur vide', () => {
+cas('CSS sheet: all Domoticz variables, no empty value', () => {
 	const css = P.feuille(dracula);
 	['--dz-body-bg', '--dz-widget-bg', '--dz-nav-bg', '--dz-btn-primary-bg', '--dz-table-odd-bg', '--dz-modal-bg']
 		.forEach(k => assert.ok(css.includes(k + ':'), k));
-	assert.ok(!/:undefined|:NaN|:null/.test(css), 'valeur invalide');
+	assert.ok(!/:undefined|:NaN|:null/.test(css), 'invalid value');
 });
 
-cas('arrondi : facteur appliqué aux rayons, cercles et pastilles intacts', () => {
+cas('rounding: factor applied to radii, circles and pills untouched', () => {
 	const e = P.echelleRayon;
 	assert.strictEqual(e('4px', 2), '8px');
 	assert.strictEqual(e('4px', 0), '0px');
@@ -98,7 +98,7 @@ cas('arrondi : facteur appliqué aux rayons, cercles et pastilles intacts', () =
 	assert.strictEqual(e('', 2), null);
 });
 
-cas('traductions : 9 langues complètes, familles et noms traduits', () => {
+cas('translations: 9 complete languages, families and names translated', () => {
 	const langues = Object.keys(P.TEXTES);
 	assert.deepStrictEqual(langues.sort(), ['de', 'en', 'es', 'fr', 'it', 'nl', 'pl', 'pt', 'uk']);
 	const cles = Object.keys(P.TEXTES.en).sort();
@@ -106,7 +106,7 @@ cas('traductions : 9 langues complètes, familles et noms traduits', () => {
 		assert.deepStrictEqual(Object.keys(P.TEXTES[l]).sort(), cles, l);
 		Object.values(P.TEXTES[l]).forEach(v => assert.ok(v && typeof v === 'string', l));
 		P.PALETTES.forEach(p => {
-			assert.ok(P.TEXTES[l][p.famille], l + ' famille ' + p.famille);
+			assert.ok(P.TEXTES[l][p.famille], l + ' family ' + p.famille);
 			assert.ok(!/undefined/.test(P.nomPalette(p, l)), l + ' ' + p.id);
 		});
 	});
@@ -114,5 +114,5 @@ cas('traductions : 9 langues complètes, familles et noms traduits', () => {
 	assert.strictEqual(P.nomPalette(P.cherche('npp-default'), 'fr'), 'Notepad++ (défaut)');
 });
 
-console.log(n - erreurs + '/' + n + ' tests réussis');
+console.log(n - erreurs + '/' + n + ' tests passed');
 process.exit(erreurs ? 1 : 0);
