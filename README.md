@@ -3,6 +3,8 @@
 *[Version française](README.fr.md)*
 
 > **Requires Domoticz 2026.2 or later** (tested with 2026.4, build 18556).
+>
+> Discussion: [Domoticz forum topic](https://forum.domoticz.com/viewtopic.php?t=45376) — questions, feedback and screenshots welcome.
 
 Colour palettes for the [Domoticz](https://www.domoticz.com) web interface **and its charts**, chosen per device,
 plus a corner-rounding slider. 24 well-known palettes from code editors and popular applications.

@@ -3,6 +3,8 @@
 *[English version](README.md)*
 
 > **Nécessite Domoticz 2026.2 ou plus récent** (essayé avec la 2026.4, build 18556).
+>
+> Discussion : [sujet sur le forum Domoticz](https://forum.domoticz.com/viewtopic.php?t=45376) (en anglais) — questions et retours bienvenus.
 
 Palettes de couleurs pour l'interface web de [Domoticz](https://www.domoticz.com) **et ses courbes**, choisies par
 appareil, avec un curseur d'arrondi des coins. 24 palettes reconnues, issues des éditeurs de code et
