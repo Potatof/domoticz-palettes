@@ -4,11 +4,14 @@
 # The palettes-ui.js block is appended to www/styles/<theme>/custom.js (replaced if already there, found by its
 # first and last lines). No restart needed: reload the Domoticz page with Ctrl+F5.
 #
-# Usage: ./install.sh [--www FOLDER] [--theme NAME|all] [--remove]
+# Requires Domoticz 2026.2 or later (CSS-variable theming, www/css/variables.css); tested with 2026.4.
+#
+# Usage: ./install.sh [--www FOLDER] [--theme NAME|all] [--remove] [--force]
 #   --www    Domoticz www folder (default: the first one found among ~/domoticz/www, /home/pi/domoticz/www,
 #            /opt/domoticz/www, /src/domoticz/www)
 #   --theme  theme to patch (default: all = every theme in styles/)
 #   --remove removes the block
+#   --force  installs even if www/css/variables.css is missing (Domoticz older than 2026.2)
 # A Domoticz update restores the original custom.js: run this script again afterwards.
 #
 # Provided "as is", without warranty of any kind; use at your own risk (see README and LICENSE). It only edits
@@ -17,13 +20,14 @@ set -euo pipefail
 
 ICI=$(cd "$(dirname "$0")" && pwd)
 BLOC="$ICI/palettes-ui.js"
-www="" ; theme="all" ; retire=0
+www="" ; theme="all" ; retire=0 ; force=0
 while [ $# -gt 0 ]; do
     case "$1" in
         --www) www="${2:?--www FOLDER}"; shift 2 ;;
         --theme) theme="${2:?--theme NAME}"; shift 2 ;;
         --remove) retire=1; shift ;;
-        -h|--help) sed -n '2,16p' "$0"; exit 0 ;;
+        --force) force=1; shift ;;
+        -h|--help) sed -n '2,18p' "$0"; exit 0 ;;
         *) echo "Unknown option: $1 (see --help)" >&2; exit 2 ;;
     esac
 done
@@ -38,6 +42,11 @@ fi
     exit 1
 }
 [ -s "$BLOC" ] || { echo "$BLOC not found" >&2; exit 1; }
+if [ "$retire" = 0 ] && [ "$force" = 0 ] && [ ! -f "$www/css/variables.css" ]; then
+    echo "$www/css/variables.css not found: Domoticz Palettes requires Domoticz 2026.2 or later." >&2
+    echo "Nothing installed. Use --force to install anyway (the interface would barely change)." >&2
+    exit 1
+fi
 
 debut=$(head -n 1 "$BLOC")
 fin=$(tail -n 1 "$BLOC")

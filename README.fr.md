@@ -2,6 +2,8 @@
 
 *[English version](README.md)*
 
+> **Nécessite Domoticz 2026.2 ou plus récent** (essayé avec la 2026.4, build 18556).
+
 Palettes de couleurs pour l'interface web de [Domoticz](https://www.domoticz.com) **et ses courbes**, choisies par
 appareil, avec un curseur d'arrondi des coins. 24 palettes reconnues, issues des éditeurs de code et
 d'applications appréciées pour leur interface.
@@ -38,8 +40,11 @@ Captures d'écran : voir le [README anglais](README.md#screenshots).
 
 ## Installation
 
-Domoticz avec l'interface web actuelle (essayé avec la **2026.4**, build 18556, thème `default`). Sur la machine
-de Domoticz :
+Nécessite **Domoticz 2026.2 ou plus récent**. Cette version a introduit les thèmes par variables CSS
+(`www/css/variables.css`) sur lesquels repose cet ajout ; sur une version plus ancienne l'interface ne changerait
+presque pas, donc `install.sh` refuse d'y installer (`--force` pour essayer quand même). Essayé avec la **2026.4**
+(build 18556, thème `default`) ; les 2026.2 et 2026.3 ont les mêmes fichiers et règles de style, mais n'ont pas été
+essayées. Sur la machine de Domoticz :
 
 ```
 git clone https://github.com/Potatof/domoticz-palettes.git
@@ -71,8 +76,8 @@ installation, de son utilisation ou de l'impossibilité de l'utiliser.
 - C'est un projet indépendant, **sans lien avec** l'équipe de Domoticz ni avec les propriétaires des produits dont
   les couleurs ont inspiré certaines palettes (Microsoft, Apple, Google, GitHub, Spotify, Discord…). Les marques
   citées appartiennent à leurs propriétaires respectifs.
-- Domoticz évolue : une version future peut modifier son interface et casser ou altérer cet ajout. Essayé avec
-  Domoticz 2026.4 (build 18556) seulement. Assistance au mieux, par les « issues » GitHub.
+- Domoticz évolue : une version future peut modifier son interface et casser ou altérer cet ajout. Nécessite
+  Domoticz 2026.2 ou plus récent ; essayé avec la 2026.4 (build 18556) seulement. Assistance au mieux, par les « issues » GitHub.
 
 Voir aussi la [licence MIT](LICENSE), qui régit l'utilisation de ce logiciel (le texte anglais fait foi).
 

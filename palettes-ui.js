@@ -6,7 +6,7 @@
  * added to the navigation bar; the choice is kept in the browser (localStorage « dzPalette », « dzArrondi »):
  * nothing is written to Domoticz. A slider multiplies every corner radius by 0 (square) to 3.
  * Install: append this block to www/styles/<theme>/custom.js (install.sh does it). Languages: en fr de it es nl
- * pt pl uk (Domoticz UI language, English otherwise).
+ * pt pl uk (Domoticz UI language, English otherwise). Requires Domoticz 2026.2 or later (CSS-variable theming).
  *
  * UI: the Domoticz CSS variables --dz-* are computed from the palette's 15 colours, plus a few rules for colours
  * that Domoticz hard-codes. Charts: each series colour is replaced by the palette colour of the same hue

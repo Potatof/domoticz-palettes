@@ -2,6 +2,8 @@
 
 *[Version française](README.fr.md)*
 
+> **Requires Domoticz 2026.2 or later** (tested with 2026.4, build 18556).
+
 Colour palettes for the [Domoticz](https://www.domoticz.com) web interface **and its charts**, chosen per device,
 plus a corner-rounding slider. 24 well-known palettes from code editors and popular applications.
 
@@ -55,8 +57,10 @@ Settings page, GitHub Light: ![](screenshots/github-light-settings.png)
 
 ## Install
 
-Requirements: Domoticz with the current web UI (tested with **2026.4**, build 18556, theme `default`). On the
-Domoticz machine:
+Requirements: **Domoticz 2026.2 or later**. That release introduced the CSS-variable theming (`www/css/variables.css`)
+this add-on relies on; on older versions the interface would barely change, so `install.sh` refuses to install
+there (`--force` to try anyway). Tested with **2026.4** (build 18556, theme `default`); 2026.2 and 2026.3 have the
+same files and style rules but were not tried. On the Domoticz machine:
 
 ```
 git clone https://github.com/Potatof/domoticz-palettes.git
@@ -121,8 +125,8 @@ any connected equipment, whether direct or indirect, resulting from its installa
 - It is an independent project, **not affiliated with or endorsed by** the Domoticz team, nor by the owners of the
   products whose colours inspired some palettes (Microsoft, Apple, Google, GitHub, Spotify, Discord…). All
   trademarks belong to their respective owners.
-- Domoticz evolves: a future version may change its interface and break or alter this add-on. Tested with
-  Domoticz 2026.4 (build 18556) only. Support is best effort, through GitHub issues.
+- Domoticz evolves: a future version may change its interface and break or alter this add-on. Requires
+  Domoticz 2026.2 or later; tested with 2026.4 (build 18556) only. Support is best effort, through GitHub issues.
 
 See also the [MIT License](LICENSE), which governs the use of this software.
 
