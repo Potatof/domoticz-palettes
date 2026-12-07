@@ -14,8 +14,8 @@ function cas(nom, f) {
 	try { f(); } catch (e) { erreurs++; console.log('FAILED ' + nom + ': ' + e.message); }
 }
 
-cas('24 palettes, unique ids', () => {
-	assert.strictEqual(P.PALETTES.length, 24);
+cas('29 palettes, unique ids', () => {
+	assert.strictEqual(P.PALETTES.length, 29);
 	assert.strictEqual(new Set(P.PALETTES.map(p => p.id)).size, P.PALETTES.length);
 });
 P.PALETTES.forEach(p => {
@@ -111,7 +111,7 @@ cas('translations: 9 complete languages, families and names translated', () => {
 		});
 	});
 	assert.strictEqual(P.nomPalette(P.cherche('contraste'), 'de'), 'Hoher Kontrast');
-	assert.strictEqual(P.nomPalette(P.cherche('npp-default'), 'fr'), 'Notepad++ (défaut)');
+	assert.strictEqual(P.nomPalette(P.cherche('okabe-ito'), 'fr'), 'Okabe-Ito (daltonisme)');
 });
 
 console.log(n - erreurs + '/' + n + ' tests passed');

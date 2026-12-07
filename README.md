@@ -7,7 +7,8 @@
 > Discussion: [Domoticz forum topic](https://forum.domoticz.com/viewtopic.php?t=45376) — questions, feedback and screenshots welcome.
 
 Colour palettes for the [Domoticz](https://www.domoticz.com) web interface **and its charts**, chosen per device,
-plus a corner-rounding slider. 24 well-known palettes from code editors and popular applications.
+plus a corner-rounding slider. 29 well-known palettes from code editors and popular applications, chosen for
+varied backgrounds (not only neutral greys) and softened text colours.
 
 ![Palette menu (Dracula)](screenshots/dracula-menu.png)
 
@@ -28,13 +29,13 @@ plus a corner-rounding slider. 24 well-known palettes from code editors and popu
 
 | Family | Palettes |
 |---|---|
-| Dark editors | Dracula, One Dark (Atom), Monokai, Nord, Gruvbox Dark, Tokyo Night, Catppuccin Mocha, VS Code Dark+, Solarized Dark, Notepad++ Obsidian |
-| Light editors | Solarized Light, VS Code Light+, GitHub Light, Catppuccin Latte, Gruvbox Light, Notepad++ (default) |
-| Applications | Windows 11 (dark), macOS (dark), Material You (Android), GitHub Dark, Spotify, Discord |
+| Dark editors | Dracula, One Dark (Atom), Monokai, Nord, Gruvbox Dark, Tokyo Night, Catppuccin Mocha, VS Code Dark+, Solarized Dark, Notepad++ Obsidian, Everforest Dark, Kanagawa, Night Owl, Zenburn, Monokai Pro |
+| Light editors | Solarized Light, VS Code Light+, GitHub Light, Catppuccin Latte, Gruvbox Light, Rosé Pine Dawn, Tokyo Night Day, Kanagawa Lotus |
+| Applications | Material You (Android), GitHub Dark, Spotify, Discord |
 | High readability | High contrast (black, white text, yellow accents), Okabe-Ito (colour-blind safe, Okabe & Ito 2008) |
 
 Colours come from each project's official palette (source quoted in the code). When a palette lacks a hue
-(no cyan in Notepad++, for instance), it is completed in the same spirit and marked so. The application palettes
+(no cyan in Notepad++ Obsidian, for instance), it is completed in the same spirit and marked so. The application palettes
 are *inspired by* the colours of those products; they are not affiliated with or endorsed by their owners.
 
 ## Screenshots
@@ -125,15 +126,15 @@ any connected equipment, whether direct or indirect, resulting from its installa
   the Domoticz database, settings or scripts; the installer only edits `www/styles/<theme>/custom.js`.
 - **Back up** your Domoticz installation (at least `custom.js`) before installing, as with any modification.
 - It is an independent project, **not affiliated with or endorsed by** the Domoticz team, nor by the owners of the
-  products whose colours inspired some palettes (Microsoft, Apple, Google, GitHub, Spotify, Discord…). All
+  products whose colours inspired some palettes (Microsoft, Google, GitHub, Spotify, Discord…). All
   trademarks belong to their respective owners.
 - Domoticz evolves: a future version may change its interface and break or alter this add-on. Requires
-  Domoticz 2026.2 or later; tested with 2026.4 (build 18556) only. Support is best effort, through GitHub issues.
+  Domoticz 2026.2 or later; tested with 2026.4 (builds 18556 and 18706) only. Support is best effort, through GitHub issues.
 
 See also the [MIT License](LICENSE), which governs the use of this software.
 
 ## License
 
 [MIT](LICENSE) © 2026 Potatof. Palette colours belong to their respective projects (Dracula, Nord, Catppuccin,
-Solarized, Gruvbox, Tokyo Night, One Dark, Monokai, VS Code, Notepad++, GitHub Primer: all published under open
-licences) and are used here as colour values only.
+Solarized, Gruvbox, Tokyo Night, One Dark, Monokai, Monokai Pro, VS Code, Notepad++, GitHub Primer, Everforest,
+Kanagawa, Night Owl, Zenburn, Rosé Pine) and are used here as colour values only.

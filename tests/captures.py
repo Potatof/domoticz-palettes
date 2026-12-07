@@ -130,6 +130,9 @@ def main():
                         if (inj) { inj.get('$rootScope').config.language = l; inj.get('$route').reload(); } }""",
                                 o.language)
                     pg.wait_for_timeout(2500)
+                    # static texts outside the route (navigation bar since 2026.4 build 18706): translate again
+                    pg.evaluate("""() => { if (window.$ && $.t) document.querySelectorAll('[data-i18n]').forEach(e => {
+                        if (e.children.length === 0) e.textContent = $.t(e.getAttribute('data-i18n')); }); }""")
                 close_dialogs(pg)
                 if o.anonymize:
                     pg.evaluate(ANONYMIZE, NAMES)
@@ -138,6 +141,8 @@ def main():
                     pg.wait_for_timeout(500)
                 suffix = "" if o.rounding is None else "-rounding%g" % o.rounding
                 f = os.path.join(o.folder, "%s-%s%s.png" % (palette, name, suffix))
+                if o.anonymize:    # again: Domoticz refreshes some fields (sunrise/sunset) every few seconds
+                    pg.evaluate(ANONYMIZE, NAMES)
                 pg.screenshot(path=f)
                 print(f)
             if errors:

@@ -7,8 +7,9 @@
 > Discussion : [sujet sur le forum Domoticz](https://forum.domoticz.com/viewtopic.php?t=45376) (en anglais) — questions et retours bienvenus.
 
 Palettes de couleurs pour l'interface web de [Domoticz](https://www.domoticz.com) **et ses courbes**, choisies par
-appareil, avec un curseur d'arrondi des coins. 24 palettes reconnues, issues des éditeurs de code et
-d'applications appréciées pour leur interface.
+appareil, avec un curseur d'arrondi des coins. 29 palettes reconnues, issues des éditeurs de code et
+d'applications appréciées pour leur interface, choisies pour des fonds variés (pas seulement des gris neutres) et
+des textes adoucis.
 
 ![Menu des palettes (Dracula)](screenshots/dracula-menu.png)
 
@@ -29,9 +30,9 @@ d'applications appréciées pour leur interface.
 
 | Famille | Palettes |
 |---|---|
-| Éditeurs sombres | Dracula, One Dark (Atom), Monokai, Nord, Gruvbox Dark, Tokyo Night, Catppuccin Mocha, VS Code Dark+, Solarized Dark, Notepad++ Obsidian |
-| Éditeurs clairs | Solarized Light, VS Code Light+, GitHub Light, Catppuccin Latte, Gruvbox Light, Notepad++ (défaut) |
-| Applications | Windows 11 (sombre), macOS (sombre), Material You (Android), GitHub Dark, Spotify, Discord |
+| Éditeurs sombres | Dracula, One Dark (Atom), Monokai, Nord, Gruvbox Dark, Tokyo Night, Catppuccin Mocha, VS Code Dark+, Solarized Dark, Notepad++ Obsidian, Everforest Dark, Kanagawa, Night Owl, Zenburn, Monokai Pro |
+| Éditeurs clairs | Solarized Light, VS Code Light+, GitHub Light, Catppuccin Latte, Gruvbox Light, Rosé Pine Dawn, Tokyo Night Day, Kanagawa Lotus |
+| Applications | Material You (Android), GitHub Dark, Spotify, Discord |
 | Haute lisibilité | Contraste élevé (noir, texte blanc, accents jaunes), Okabe-Ito (sûre pour les daltoniens, Okabe & Ito 2008) |
 
 Couleurs relevées sur les palettes officielles de chaque projet (source citée dans le code). Les teintes absentes
@@ -76,10 +77,10 @@ installation, de son utilisation ou de l'impossibilité de l'utiliser.
   `www/styles/<thème>/custom.js`.
 - **Sauvegardez** votre installation (au moins `custom.js`) avant d'installer, comme pour toute modification.
 - C'est un projet indépendant, **sans lien avec** l'équipe de Domoticz ni avec les propriétaires des produits dont
-  les couleurs ont inspiré certaines palettes (Microsoft, Apple, Google, GitHub, Spotify, Discord…). Les marques
+  les couleurs ont inspiré certaines palettes (Microsoft, Google, GitHub, Spotify, Discord…). Les marques
   citées appartiennent à leurs propriétaires respectifs.
 - Domoticz évolue : une version future peut modifier son interface et casser ou altérer cet ajout. Nécessite
-  Domoticz 2026.2 ou plus récent ; essayé avec la 2026.4 (build 18556) seulement. Assistance au mieux, par les « issues » GitHub.
+  Domoticz 2026.2 ou plus récent ; essayé avec la 2026.4 (builds 18556 et 18706) seulement. Assistance au mieux, par les « issues » GitHub.
 
 Voir aussi la [licence MIT](LICENSE), qui régit l'utilisation de ce logiciel (le texte anglais fait foi).
 
