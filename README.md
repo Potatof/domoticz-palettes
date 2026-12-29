@@ -24,6 +24,8 @@ varied backgrounds (not only neutral greys) and softened text colours.
   3, with live preview. Circles and pills stay round.
 - **9 languages**: English, Français, Deutsch, Italiano, Español, Nederlands (Vlaams), Português, Polski,
   Українська — follows the Domoticz UI language, English otherwise.
+- **Icons**: device pictures keep their colours; the companion add-on [Domoticz Icons](https://github.com/Potatof/domoticz-icons)
+  redraws them in five styles, in the colours of the palette.
 - **Readable**: every palette is tested for text contrast (WCAG AA, ≥ 4.5:1 on backgrounds, widgets and dialogs).
 
 ## Palettes
@@ -99,7 +101,8 @@ Then reload the Domoticz page with **Ctrl+F5**. The script appends the block to 
   Domoticz style sheets once loaded and adds one style sheet that restates each radius multiplied, with the same
   selector.
 
-Known limits: device icons (images) and custom pages with their own styles keep their colours.
+Known limits: device icons (images) and custom pages with their own styles keep their colours. For the icons, see the companion add-on
+[Domoticz Icons](https://github.com/Potatof/domoticz-icons): one consistent icon set in five styles, which follows the palette in use.
 
 ## Add or tweak a palette
 

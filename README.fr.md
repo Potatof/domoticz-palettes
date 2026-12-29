@@ -26,6 +26,8 @@ des textes adoucis.
   aperçu immédiat. Cercles et pastilles restent ronds.
 - **9 langues** : English, Français, Deutsch, Italiano, Español, Nederlands (Vlaams), Português, Polski,
   Українська — celle de l'interface de Domoticz, sinon l'anglais.
+- **Icônes** : les images des appareils gardent leurs couleurs ; le plugin compagnon
+  [Domoticz Icons](https://github.com/Potatof/domoticz-icons) les redessine en cinq modèles, aux couleurs de la palette.
 - **Lisible** : le contraste du texte de chaque palette est testé (WCAG AA, ≥ 4,5:1 sur fonds, widgets et fenêtres).
 
 ## Palettes
