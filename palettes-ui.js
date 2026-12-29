@@ -412,6 +412,43 @@
 			'--dz-dd-grid-line': rgba(c.fg, 0.08), '--dz-dd-skeleton-mid': mel(c.surface, c.fg, 0.06)
 		};
 	}
+	// Buttons, menus and table headers that Domoticz paints with fixed blue pictures or gradients
+	function boutons(p) {
+		var c = p.c, fond = mel(c.surface, c.accent, p.sombre ? 0.24 : 0.16), survol = mel(c.surface, c.accent, p.sombre ? 0.42 : 0.32);
+		var tete = mel(c.bg2, c.accent, p.sombre ? 0.2 : 0.16), eteint = mel(c.surface, c.muted, 0.15);
+		function peint(sel, b, bord) {
+			return sel + '{background:' + b + '!important;color:' + lisibleSur(b, p) + '!important;text-shadow:none!important' +
+				(bord ? ';box-shadow:inset 0 0 0 1px ' + bord + '!important' : '') + '}\n';
+		}
+		function etats(sel, e) { return sel.split(',').map(function (x) { return x + e; }).join(','); }
+		var simples = '.btnsmall,.btnstyle,.btnstyle3,.btnstylerev,.button-style a,.button-style2 a,' +
+			'.btn:not(.active):not(.btn-selected):not(.btn-icon):not(.btn-link):not(.btn-primary):not(.btn-info):not(.btn-success):not(.btn-warning):not(.btn-danger):not(.btn-inverse)';
+		var choisis = '.btnsmall-sel,.btnstyle-sel,.btnstyle3-sel,.button-style-sel a,.button-style2-sel a,.btn.btn-selected,.btn.btn-default.active';
+		var pleins = [['primary', c.accent], ['info', c.cyan], ['success', c.green], ['warning', c.orange], ['danger', c.red]];
+		var css = peint(simples, fond, mel(fond, c.accent, 0.45)) + peint(etats(simples, ':hover'), survol, c.accent) +
+			peint(choisis, c.purple) + peint(etats(choisis, ':hover'), mel(c.purple, c.fg, 0.15)) +
+			peint('.btnsmall-dis,.btnstyle3-dis,.btnstyle3:disabled', eteint) +
+			'.btnsmall-dis,.btnstyle3-dis,.btnstyle3:disabled{opacity:0.6}\n';
+		pleins.forEach(function (x) {
+			css += peint('.btn.btn-' + x[0], x[1]) + peint('.btn.btn-' + x[0] + ':hover', mel(x[1], c.fg, 0.15));
+		});
+		[['info', c.cyan], ['success', c.green], ['warning', c.orange], ['important', c.red]].forEach(function (x) { css += peint('.label.label-' + x[0], x[1]); });
+		// Setup, Custom and Other menus
+		css += '.navbar .nav .dropdown-menu li a{color:' + c.fg + ';background:transparent}\n' +
+			'.navbar .nav .dropdown-menu li a:hover,.navbar .nav .dropdown-menu li a:focus{color:' + c.fg + ';background:' + rgba(c.accent, 0.25) + '}\n' +
+			'.navbar .nav .dropdown-menu .divider{background-color:' + c.border + '}\n' +
+			'.navbar.navbar-inverse .nav li.open>a.dropdown-toggle,.navbar.navbar-inverse .nav>li:hover>a,' +
+			'.navbar.navbar-inverse .nav>li>a:focus{color:' + c.fg + ';background:' + mel(c.bg2, c.accent, 0.25) + '}\n';
+		// tables, dialog titles, pages
+		var ui = ':not(.ui-slider-handle)';
+		css += 'body .ui-dialog-titlebar,body .ui-widget-header' + ui + ':not(.ui-slider-range),body .ui-state-default' + ui +
+			',body table.dataTable thead th.ui-state-default{background:' + tete + '!important;color:' + lisibleSur(tete, p) + '!important;border-color:' + c.border + '!important}\n' +
+			'.dataTables_wrapper .dataTables_info,.dataTables_wrapper .dataTables_length,.dataTables_wrapper .dataTables_filter{color:' + lisibleSur(tete, p) + '}\n' +
+			peint('body .dataTables_paginate .fg-button.ui-button', fond) + peint('body .dataTables_paginate .fg-button.ui-button:hover', survol) +
+			peint('body .dataTables_paginate span .fg-button.ui-state-disabled', c.accent);
+		if (!p.sombre) { css += 'table.dataTable thead .DataTables_sort_icon{filter:brightness(0);opacity:0.65}\n'; }      // light grey picture
+		return css;
+	}
 	function feuille(p) {
 		var v = variables(p), c = p.c;
 		var css = ':root{' + Object.keys(v).map(function (k) { return k + ':' + v[k]; }).join(';') + '}\n';
@@ -451,6 +488,7 @@
 			'.zoom-button-active-blue{color:' + c.blue + '}.zoom-button-active-orange{color:' + c.orange + '}\n' +
 			'.lognorm,.log-line,.log-level-norm{color:' + c.fg + '}\n' +
 			'a,.norm-link{color:' + (contraste(c.accent, c.bg) >= 3 ? c.accent : c.blue) + '}\n';
+		css += boutons(p);
 		return css;
 	}
 
