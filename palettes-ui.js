@@ -597,6 +597,13 @@
 				'border:1px solid rgba(128,128,128,0.5);background:' + p.c[k] + '"></span>';
 		}).join('');
 	}
+	// Drawn, not typed: old browsers show an empty box for the icon font and for some symbols
+	var ICONE = '<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" ' +
+		'style="vertical-align:-3px"><path fill-rule="evenodd" d="M8 1a7 7 0 1 0 0 14c1.3 0 1.9-1 1.5-2.1-.5-1.3.2-2.4 1.7-2.4H13' +
+		'c1.3 0 2-1 2-2.5A7 7 0 0 0 8 1zM3 8a1.2 1.2 0 1 1 2.4 0A1.2 1.2 0 1 1 3 8zM4.8 4.8a1.2 1.2 0 1 1 2.4 0' +
+		'a1.2 1.2 0 1 1-2.4 0zM9 4.8a1.2 1.2 0 1 1 2.4 0a1.2 1.2 0 1 1-2.4 0z"/></svg>';
+	var COCHE = '<svg class="pui-coche" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" ' +
+		'stroke-width="2" aria-hidden="true" style="vertical-align:-1px;margin-right:5px"><path d="M1.5 6.5L4.5 9.5L10.5 2.5"/></svg>';
 	function nomActuel(actuel, l) { return actuel ? nomPalette(actuel, l) : t('origine', l); }
 	function menu(actuel) {
 		var div = document.createElement('div');
@@ -610,7 +617,7 @@
 			return '<div class="pui-choix" data-id="' + id + '" style="padding:5px 14px;cursor:pointer;' +
 				'display:flex;justify-content:space-between;align-items:center;gap:12px;' +
 				(coche ? 'font-weight:bold;box-shadow:inset 4px 0 0 ' + (actuel ? actuel.c.accent : '#43a4d3') + ';' : '') +
-				'"' + (coche ? ' aria-current="true"' : '') + '><span>' + (coche ? '✓ ' : '') + nom + '</span>' +
+				'"' + (coche ? ' aria-current="true"' : '') + '><span>' + (coche ? COCHE : '') + nom + '</span>' +
 				'<span>' + apercu + '</span></div>';
 		}
 		// palette in use, always visible: the list is long and scrolls
@@ -670,8 +677,7 @@
 		if (!barre || document.getElementById('palettes-ui-bouton')) { return; }
 		var li = document.createElement('li');
 		li.id = 'palettes-ui-bouton';
-		li.innerHTML = '<a class="lcursor"><i class="fa-solid fa-palette dz-nav-glyph" style="display:inline-block">' +
-			'</i> <span class="hidden-phone hidden-tablet"></span></a>';
+		li.innerHTML = '<a class="lcursor">' + ICONE + ' <span class="hidden-phone hidden-tablet"></span></a>';
 		var essais = 0;
 		(function libelle() {     // the Domoticz language arrives with its configuration, after this block
 			var l = langue();
