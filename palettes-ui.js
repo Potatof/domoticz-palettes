@@ -597,6 +597,7 @@
 				'border:1px solid rgba(128,128,128,0.5);background:' + p.c[k] + '"></span>';
 		}).join('');
 	}
+	function nomActuel(actuel, l) { return actuel ? nomPalette(actuel, l) : t('origine', l); }
 	function menu(actuel) {
 		var div = document.createElement('div');
 		div.id = 'palettes-ui-menu';
@@ -608,9 +609,14 @@
 			var coche = (actuel ? actuel.id : '') === id;
 			return '<div class="pui-choix" data-id="' + id + '" style="padding:5px 14px;cursor:pointer;' +
 				'display:flex;justify-content:space-between;align-items:center;gap:12px;' +
-				(coche ? 'font-weight:bold;' : '') + '"><span>' + (coche ? '✓ ' : '') + nom + '</span>' +
+				(coche ? 'font-weight:bold;box-shadow:inset 4px 0 0 ' + (actuel ? actuel.c.accent : '#43a4d3') + ';' : '') +
+				'"' + (coche ? ' aria-current="true"' : '') + '><span>' + (coche ? '✓ ' : '') + nom + '</span>' +
 				'<span>' + apercu + '</span></div>';
 		}
+		// palette in use, always visible: the list is long and scrolls
+		h += '<div id="pui-actuelle" style="position:sticky;top:-8px;z-index:1;margin-top:-8px;padding:10px 14px 8px;' +
+			'font-weight:bold;border-bottom:1px solid rgba(128,128,128,0.35);background:inherit;">' +
+			t('bouton', l) + ' : ' + nomActuel(actuel, l) + '</div>';
 		h += entree('', t('origine', l), '');
 		PALETTES.forEach(function (p) {
 			if (p.famille !== famille) {
@@ -669,7 +675,7 @@
 		var essais = 0;
 		(function libelle() {     // the Domoticz language arrives with its configuration, after this block
 			var l = langue();
-			li.firstChild.title = t('titre', l);
+			li.firstChild.title = t('titre', l) + ' : ' + nomActuel(actuel, l);
 			li.querySelector('span').textContent = t('bouton', l);
 			if (++essais < 20 && !(racine.jQuery && racine.jQuery.i18n && racine.jQuery.i18n.lng &&
 				racine.jQuery.i18n.lng())) { setTimeout(libelle, 500); }
@@ -679,7 +685,8 @@
 			e.stopPropagation();
 			var ouvert = document.getElementById('palettes-ui-menu');
 			if (ouvert) { ouvert.parentNode.removeChild(ouvert); return; }
-			document.body.appendChild(menu(actuel));
+			var m = document.body.appendChild(menu(actuel)), choix = m.querySelector('[aria-current]');
+			if (choix) { m.scrollTop = choix.offsetTop - m.clientHeight / 2; }      // open the list on the palette in use
 		});
 		document.addEventListener('click', function (e) {
 			var ouvert = document.getElementById('palettes-ui-menu');
