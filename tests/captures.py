@@ -91,6 +91,7 @@ def main():
     a.add_argument("--height", type=int, default=900)
     a.add_argument("--rounding", type=float, default=None, help="corner rounding factor, 0 to 3")
     a.add_argument("--language", default="")
+    a.add_argument("--browser", default="firefox", choices=("firefox", "chromium"))
     a.add_argument("--anonymize", action="store_true")
     o = a.parse_args()
     pages = {"dashboard": "#/Dashboard", "switches": "#/LightSwitches", "temperature": "#/Temperature",
@@ -101,7 +102,10 @@ def main():
     errors_total = 0
 
     with sync_playwright() as pw:
-        browser = pw.firefox.launch(proxy=proxy())
+        px = proxy()
+        if px and o.browser == "chromium":
+            px["bypass"] = "<-loopback>"      # otherwise private addresses skip the proxy
+        browser = getattr(pw, o.browser).launch(proxy=px)
         for palette in o.palettes:
             ctx = browser.new_context(viewport={"width": o.width, "height": o.height})
             init = "localStorage.removeItem('dzPalette');" if palette == "original" else \

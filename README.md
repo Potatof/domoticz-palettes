@@ -2,7 +2,7 @@
 
 *[Version française](README.fr.md)*
 
-> **Requires Domoticz 2026.2 or later** (tested with 2026.4, build 18556).
+> **Requires Domoticz 2026.2 or later** (tested with 2026.4, build 18751).
 >
 > Discussion: [Domoticz forum topic](https://forum.domoticz.com/viewtopic.php?t=45376) — questions, feedback and screenshots welcome.
 
@@ -19,6 +19,7 @@ varied backgrounds (not only neutral greys) and softened text colours.
   change.
 - **Charts follow**: temperature stays “yellow”, setpoint “green”, humidity “blue”… with the palette's own yellow,
   green and blue. Transparency, zones and gradients are kept; heatmaps are left untouched.
+- **Buttons, menus and table headers** follow the palette too, on every page.
 - **Corner rounding**: a slider at the bottom of the menu multiplies every corner radius by 0 (square corners) to
   3, with live preview. Circles and pills stay round.
 - **9 languages**: English, Français, Deutsch, Italiano, Español, Nederlands (Vlaams), Português, Polski,
@@ -56,13 +57,19 @@ Corner rounding ×3 (Dracula) and ×0 (Tokyo Night):
 |---|---|
 | ![](screenshots/dracula-dashboard-rounding3.png) | ![](screenshots/tokyo-night-dashboard-rounding0.png) |
 
+Buttons, menus and table headers follow the palette too:
+
+| Dracula | Solarized Light |
+|---|---|
+| ![](screenshots/dracula-switches.png) | ![](screenshots/solarized-light-switches.png) |
+
 Settings page, GitHub Light: ![](screenshots/github-light-settings.png)
 
 ## Install
 
 Requirements: **Domoticz 2026.2 or later**. That release introduced the CSS-variable theming (`www/css/variables.css`)
 this add-on relies on; on older versions the interface would barely change, so `install.sh` refuses to install
-there (`--force` to try anyway). Tested with **2026.4** (build 18556, theme `default`); 2026.2 and 2026.3 have the
+there (`--force` to try anyway). Tested with **2026.4** (build 18751, theme `default`); 2026.2 and 2026.3 have the
 same files and style rules but were not tried. On the Domoticz machine:
 
 ```
@@ -129,7 +136,7 @@ any connected equipment, whether direct or indirect, resulting from its installa
   products whose colours inspired some palettes (Microsoft, Google, GitHub, Spotify, Discord…). All
   trademarks belong to their respective owners.
 - Domoticz evolves: a future version may change its interface and break or alter this add-on. Requires
-  Domoticz 2026.2 or later; tested with 2026.4 (builds 18556 and 18706) only. Support is best effort, through GitHub issues.
+  Domoticz 2026.2 or later; tested with 2026.4 (builds 18706 and 18751) only. Support is best effort, through GitHub issues.
 
 See also the [MIT License](LICENSE), which governs the use of this software.
 

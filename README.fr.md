@@ -2,7 +2,7 @@
 
 *[English version](README.md)*
 
-> **Nécessite Domoticz 2026.2 ou plus récent** (essayé avec la 2026.4, build 18556).
+> **Nécessite Domoticz 2026.2 ou plus récent** (essayé avec la 2026.4, build 18751).
 >
 > Discussion : [sujet sur le forum Domoticz](https://forum.domoticz.com/viewtopic.php?t=45376) (en anglais) — questions et retours bienvenus.
 
@@ -20,6 +20,8 @@ des textes adoucis.
   base.
 - **Les courbes suivent** : la température reste « jaune », la consigne « verte », l'humidité « bleue »… avec le
   jaune, le vert et le bleu de la palette. Transparence, zones et dégradés gardés ; cartes de chaleur intactes.
+- **Boutons, menus et en-têtes de tableaux** suivent aussi la palette, sur toutes les pages
+  ([capture](screenshots/dracula-switches.png)).
 - **Arrondi des coins** : un curseur en bas du menu multiplie tous les arrondis par 0 (coins carrés) à 3, avec
   aperçu immédiat. Cercles et pastilles restent ronds.
 - **9 langues** : English, Français, Deutsch, Italiano, Español, Nederlands (Vlaams), Português, Polski,
@@ -46,7 +48,7 @@ Captures d'écran : voir le [README anglais](README.md#screenshots).
 Nécessite **Domoticz 2026.2 ou plus récent**. Cette version a introduit les thèmes par variables CSS
 (`www/css/variables.css`) sur lesquels repose cet ajout ; sur une version plus ancienne l'interface ne changerait
 presque pas, donc `install.sh` refuse d'y installer (`--force` pour essayer quand même). Essayé avec la **2026.4**
-(build 18556, thème `default`) ; les 2026.2 et 2026.3 ont les mêmes fichiers et règles de style, mais n'ont pas été
+(build 18751, thème `default`) ; les 2026.2 et 2026.3 ont les mêmes fichiers et règles de style, mais n'ont pas été
 essayées. Sur la machine de Domoticz :
 
 ```
@@ -80,7 +82,7 @@ installation, de son utilisation ou de l'impossibilité de l'utiliser.
   les couleurs ont inspiré certaines palettes (Microsoft, Google, GitHub, Spotify, Discord…). Les marques
   citées appartiennent à leurs propriétaires respectifs.
 - Domoticz évolue : une version future peut modifier son interface et casser ou altérer cet ajout. Nécessite
-  Domoticz 2026.2 ou plus récent ; essayé avec la 2026.4 (builds 18556 et 18706) seulement. Assistance au mieux, par les « issues » GitHub.
+  Domoticz 2026.2 ou plus récent ; essayé avec la 2026.4 (builds 18706 et 18751) seulement. Assistance au mieux, par les « issues » GitHub.
 
 Voir aussi la [licence MIT](LICENSE), qui régit l'utilisation de ce logiciel (le texte anglais fait foi).
 
