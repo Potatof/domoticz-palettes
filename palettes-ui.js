@@ -672,6 +672,20 @@
 		});
 		return div;
 	}
+	// Entry in the Setup menu, below Settings; for a user who is not an administrator, in the « Other » menu. In the bar
+	// itself when Domoticz has neither. The menus are shown late (rights are read first), hence the repeated calls.
+	function place(li, dernier) {
+		function vu(e) { return e && racine.getComputedStyle(e).display !== 'none'; }
+		var regl = document.getElementById('mSetup'), autre = document.getElementById('mLogout'), ou = null, avant = null;
+		if (regl && vu(regl.parentNode.parentNode)) { ou = regl.parentNode; avant = regl.nextSibling; }
+		else if (vu(autre) && autre.querySelector('#mProfile')) { avant = autre.querySelector('#mProfile'); ou = avant.parentNode; }
+		else if (!regl || dernier) { ou = document.getElementById('appnavbar'); }
+		if (!ou || li.parentNode === ou) { return; }
+		var voisin = document.getElementById('icons-ui-bouton');
+		if (voisin && voisin.parentNode === ou) { avant = voisin; }
+		ou.insertBefore(li, avant);
+		li.querySelector('span').className = ou.id === 'appnavbar' ? 'hidden-phone hidden-tablet' : '';
+	}
 	function ajouteBouton(actuel) {
 		var barre = document.getElementById('appnavbar');
 		if (!barre || document.getElementById('palettes-ui-bouton')) { return; }
@@ -683,12 +697,12 @@
 			var l = langue();
 			li.firstChild.title = t('titre', l) + ' : ' + nomActuel(actuel, l);
 			li.querySelector('span').textContent = t('bouton', l);
-			if (++essais < 20 && !(racine.jQuery && racine.jQuery.i18n && racine.jQuery.i18n.lng &&
+			place(li, ++essais === 20);
+			if (essais < 20 && !(li.parentNode && racine.jQuery && racine.jQuery.i18n && racine.jQuery.i18n.lng &&
 				racine.jQuery.i18n.lng())) { setTimeout(libelle, 500); }
 		})();
 		li.addEventListener('click', function (e) {
-			e.preventDefault();
-			e.stopPropagation();
+			e.preventDefault();      // not stopped: Domoticz closes its own menu
 			var ouvert = document.getElementById('palettes-ui-menu');
 			if (ouvert) { ouvert.parentNode.removeChild(ouvert); return; }
 			var m = document.body.appendChild(menu(actuel)), choix = m.querySelector('[aria-current]');
@@ -696,9 +710,9 @@
 		});
 		document.addEventListener('click', function (e) {
 			var ouvert = document.getElementById('palettes-ui-menu');
-			if (ouvert && !ouvert.contains(e.target)) { ouvert.parentNode.removeChild(ouvert); }
+			if (ouvert && !ouvert.contains(e.target) && !li.contains(e.target)) { ouvert.parentNode.removeChild(ouvert); }
 		});
-		barre.appendChild(li);
+		racine.addEventListener('hashchange', function () { place(li, !li.parentNode); });      // after a login
 	}
 
 	// ───────────────────────── Start ─────────────────────────

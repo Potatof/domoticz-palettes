@@ -137,6 +137,8 @@ def main():
                 if o.anonymize:
                     pg.evaluate(ANONYMIZE, NAMES)
                 if name == "menu":
+                    if not pg.evaluate("document.getElementById('palettes-ui-bouton').offsetParent !== null"):
+                        pg.click("li[has-permission=Admin] > a")      # Setup menu
                     pg.click("#palettes-ui-bouton a")
                     pg.wait_for_timeout(500)
                 suffix = "" if o.rounding is None else "-rounding%g" % o.rounding

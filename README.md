@@ -12,7 +12,7 @@ varied backgrounds (not only neutral greys) and softened text colours.
 
 ![Palette menu (Dracula)](screenshots/dracula-menu.png)
 
-- **One click**: a **Palette** entry is added to the navigation bar. Pick a palette and the page reloads with it. The palette in use is named at the top of the menu and ticked in the list.
+- **One click**: a **Palette** entry is added to the **Setup** menu (or **Other**, for users who are not administrators). Pick a palette and the page reloads with it. The palette in use is named at the top of the menu and ticked in the list.
   « Domoticz original » brings everything back.
 - **Per device**: the choice is stored in the browser (`localStorage`). Your PC can use Dracula, the kitchen
   tablet Solarized Light and the TV the original look. Nothing is written to Domoticz, no restart, no database

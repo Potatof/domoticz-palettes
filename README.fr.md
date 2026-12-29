@@ -13,7 +13,7 @@ des textes adoucis.
 
 ![Menu des palettes (Dracula)](screenshots/dracula-menu.png)
 
-- **En un clic** : une entrée **Palette** s'ajoute à la barre de navigation ; on choisit, la page se recharge.
+- **En un clic** : une entrée **Palette** s'ajoute au menu **Configuration** (ou **Autre**, sans droits d'administrateur) ; on choisit, la page se recharge.
   « Domoticz d'origine » remet tout comme avant.
 - **Par appareil** : le choix est gardé par le navigateur (`localStorage`). Le PC en Dracula, la tablette de la
   cuisine en Solarized Light, la TV d'origine. Rien n'est écrit dans Domoticz, aucun redémarrage, aucune écriture en
